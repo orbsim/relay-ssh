@@ -22,6 +22,8 @@ jobs:
         run: |
           ssh -i ~/.ssh/id_ed25519 \
           -o StrictHostKeyChecking=no \
+          -o UserKnownHostsFile=/dev/null \
+          -o GlobalKnownHostsFile=/dev/null \
           -p ${{ secrets.SERVER_PORT }} \
           ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }} \
           "${{ github.event.inputs.cmd }}"
